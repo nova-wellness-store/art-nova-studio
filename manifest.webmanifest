@@ -1,0 +1,22 @@
+{
+  "name": "ART NOVA STUDIO",
+  "short_name": "ART NOVA",
+  "description": "Your Imagination. Your Art. Your World. A real digital painting studio for phone and tablet.",
+  "id": "/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0e0e12",
+  "theme_color": "#101014",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": ["art", "design", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#101014">
+<meta name="description" content="ART NOVA STUDIO — Your Imagination. Your Art. Your World.">
+<title>ART NOVA STUDIO</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ART NOVA">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<section id="home" class="screen">
+  <div class="home-bg" aria-hidden="true">
+    <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+    <svg class="stroke-deco" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M10 160 C 80 40, 150 190, 230 90 S 340 20, 392 120" fill="none" stroke="url(#g1)" stroke-width="10" stroke-linecap="round"/>
+      <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#e9e9f2"/></linearGradient></defs>
+    </svg>
+  </div>
+
+  <header class="home-top">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+          <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#bm)"/>
+          <path d="M18 46 L32 18 L46 46" fill="none" stroke="#f4f4fa" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 37 H40" stroke="#f4f4fa" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>ART NOVA STUDIO</h1>
+        <p data-i18n="tagline">Your Imagination. Your Art. Your World.</p>
+      </div>
+    </div>
+    <div class="home-actions">
+      <button class="icon-btn" id="btn-lang" title="Language">EN</button>
+      <button class="icon-btn" id="btn-theme" title="Theme">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="home-scroll">
+    <div class="hero-card">
+      <div class="hero-copy">
+        <h2 data-i18n="home.headline">ارسم أي شيء تتخيله</h2>
+        <p data-i18n="home.sub">محرك رسم حقيقي بفرش احترافية وطبقات وألوان — من فكرة بسيطة إلى لوحة كاملة، من الموبايل.</p>
+      </div>
+      <div class="hero-cta">
+        <button class="btn primary lg" id="btn-new" data-i18n="home.new">مشروع جديد</button>
+        <button class="btn ghost lg" id="btn-continue" data-i18n="home.continue">متابعة آخر رسمة</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <button class="card" id="btn-gallery">
+        <span class="card-ic">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="9.5" r="1.8" fill="currentColor"/><path d="M4 17l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="card-t" data-i18n="home.gallery">معرض أعمالي</span>
+        <span class="card-s" id="gallery-count"></span>
+      </button>
+      <button class="card" id="btn-import">
+        <span class="card-ic">
+          <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span class="card-t" data-i18n="home.import">استيراد صورة</span>
+        <span class="card-s" data-i18n="home.importSub">ارسم فوقها أو حوّلها</span>
+      </button>
+      <button class="card" id="btn-templates">
+        <span class="card-ic">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="3" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        </span>
+        <span class="card-t" data-i18n="home.templates">قوالب جاهزة</span>
+        <span class="card-s" data-i18n="home.templatesSub">بورتريه · مانجا · خط عربي</span>
+      </button>
+      <button class="card" id="btn-brushes-lib">
+        <span class="card-ic">
+          <svg viewBox="0 0 24 24"><path d="M15.5 3.5l5 5-9 9-5-5 9-9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.5 12.5L4 20l7.5-2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="card-t" data-i18n="home.brushes">الفرش والأدوات</span>
+        <span class="card-s" id="brush-count"></span>
+      </button>
+      <button class="card" id="btn-settings">
+        <span class="card-ic">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span class="card-t" data-i18n="home.settings">الإعدادات</span>
+        <span class="card-s" data-i18n="home.settingsSub">اللغة · الوضع · الشبكة</span>
+      </button>
+      <button class="card" id="btn-later">
+        <span class="card-ic">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span class="card-t" data-i18n="home.later">ما القادم؟</span>
+        <span class="card-s" data-i18n="home.laterSub">3D · AI · أنيميشن</span>
+      </button>
+    </div>
+
+    <div class="recent-block" id="recent-block">
+      <div class="sec-head">
+        <h3 data-i18n="home.recent">آخر الرسومات</h3>
+        <button class="link" id="btn-gallery-2" data-i18n="home.all">الكل</button>
+      </div>
+      <div class="recent-grid" id="recent-grid"></div>
+      <p class="empty-hint" id="recent-empty" data-i18n="home.noRecent">لسه مفيش رسومات. ابدأ أول لوحة.</p>
+    </div>
+  </div>
+
+  <footer class="home-foot">
+    <span>ART NOVA STUDIO</span><span class="dot">·</span><span data-i18n="tagline">Your Imagination. Your Art. Your World.</span>
+  </footer>
+</section>
+
+<!-- ============ STUDIO ============ -->
+<section id="studio" class="screen hidden">
+  <header id="topbar">
+    <button class="icon-btn" id="btn-home" aria-label="home">
+      <svg viewBox="0 0 24 24" class="ic"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="doc-title" id="btn-rename"><span id="doc-name">Untitled</span><span class="saved-dot" id="saved-dot" title=""></span></button>
+    <div class="tb-spacer"></div>
+    <button class="icon-btn" id="btn-undo" aria-label="undo">
+      <svg viewBox="0 0 24 24" class="ic"><path d="M9 7H15a5 5 0 0 1 0 10H8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 4L9 7l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-redo" aria-label="redo">
+      <svg viewBox="0 0 24 24" class="ic"><path d="M15 7H9a5 5 0 0 0 0 10h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 4l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-symmetry" aria-label="symmetry" data-i18n-title="studio.symmetry">
+      <svg viewBox="0 0 24 24" class="ic"><path d="M12 3v18" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M9 6L4 12l5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-layers" aria-label="layers">
+      <svg viewBox="0 0 24 24" class="ic"><path d="M12 3l9 5-9 5-9-5 9-5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span class="badge" id="layer-count">1</span>
+    </button>
+    <button class="btn sm primary" id="btn-export" data-i18n="studio.export">تصدير</button>
+    <button class="icon-btn" id="btn-fullscreen" aria-label="fullscreen">
+      <svg viewBox="0 0 24 24" class="ic"><path d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+
+  <div id="stage">
+    <canvas id="view"></canvas>
+    <div id="stage-hud">
+      <button class="hud-btn" data-zoom="out">−</button>
+      <button class="hud-btn" data-zoom="fit" data-i18n="studio.fit">ملاءمة</button>
+      <button class="hud-btn" data-zoom="in">+</button>
+      <button class="hud-btn" id="btn-rot-view" aria-label="rotate view">
+        <svg viewBox="0 0 24 24" class="ic sm"><path d="M20 12a8 8 0 1 1-2.3-5.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div id="tool-hint" class="tool-hint"></div>
+  </div>
+
+  <nav id="rail"></nav>
+
+  <div id="dock">
+    <button id="colour-chip" class="colour-chip" aria-label="colour"><span id="colour-swatch"></span></button>
+    <div class="dock-sliders">
+      <label class="slider-row"><span data-i18n="studio.size">الحجم</span><input id="sld-size" type="range" min="1" max="300" value="12"><output id="out-size">12</output></label>
+      <label class="slider-row"><span data-i18n="studio.opacity">الشفافية</span><input id="sld-opacity" type="range" min="1" max="100" value="100"><output id="out-opacity">100</output></label>
+      <label class="slider-row" id="row-hardness"><span data-i18n="studio.hardness">النعومة</span><input id="sld-hardness" type="range" min="0" max="100" value="70"><output id="out-hardness">70</output></label>
+      <label class="slider-row" id="row-flow"><span data-i18n="studio.flow">التدفق</span><input id="sld-flow" type="range" min="1" max="100" value="100"><output id="out-flow">100</output></label>
+    </div>
+    <div class="dock-actions">
+      <button class="icon-btn" id="btn-open-brushes" aria-label="brushes">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M15.5 3.5l5 5-9 9-5-5 9-9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.5 12.5L4 20l7.5-2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-open-opts" aria-label="tool options">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-open-effects" aria-label="effects">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9L18 15Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- panels -->
+  <div id="scrim"></div>
+
+  <aside id="sheet-colour" class="sheet" data-sheet="colour">
+    <div class="sheet-head"><h3 data-i18n="studio.colour">اللون</h3><button class="icon-btn close" data-close>✕</button></div>
+    <div class="sheet-body colour-body">
+      <canvas id="wheel" width="260" height="260"></canvas>
+      <div class="colour-fields">
+        <div class="cf-row"><span class="cf-label">HEX</span><input id="in-hex" type="text" value="#8b5cf6" spellcheck="false" autocomplete="off"></div>
+        <label class="cf-row"><span class="cf-label">R</span><input id="in-r" type="range" min="0" max="255"><output id="out-r"></output></label>
+        <label class="cf-row"><span class="cf-label">G</span><input id="in-g" type="range" min="0" max="255"><output id="out-g"></output></label>
+        <label class="cf-row"><span class="cf-label">B</span><input id="in-b" type="range" min="0" max="255"><output id="out-b"></output></label>
+        <button class="btn ghost sm" id="btn-pick-colour" data-i18n="studio.pick">قطارة من اللوحة</button>
+      </div>
+    </div>
+    <div class="sheet-sub">
+      <div class="sub-head"><h4 data-i18n="studio.harmony">تناغم الألوان</h4></div>
+      <div class="swatches" id="harmony-swatches"></div>
+      <div class="sub-head"><h4 data-i18n="studio.palette">لوحتي</h4><button class="link" id="btn-save-palette" data-i18n="studio.saveColour">+ حفظ اللون</button></div>
+      <div class="swatches" id="palette-swatches"></div>
+      <div class="sub-head"><h4 data-i18n="studio.recent">مستخدم حديثًا</h4></div>
+      <div class="swatches" id="recent-swatches"></div>
+    </div>
+  </aside>
+
+  <aside id="sheet-brush" class="sheet" data-sheet="brush">
+    <div class="sheet-head"><h3 data-i18n="studio.brushes">الفرش</h3><button class="icon-btn close" data-close>✕</button></div>
+    <div class="sheet-body brush-body">
+      <div class="brush-grid" id="brush-grid"></div>
+      <div class="brush-tuning">
+        <h4 data-i18n="studio.tuning">ضبط الفرشاة</h4>
+        <label class="slider-row"><span data-i18n="studio.spacing">التباعد</span><input id="sld-spacing" type="range" min="2" max="100" value="20"><output id="out-spacing">20</output></label>
+        <label class="slider-row"><span data-i18n="studio.scatter">التناثر</span><input id="sld-scatter" type="range" min="0" max="100" value="0"><output id="out-scatter">0</output></label>
+        <label class="slider-row"><span data-i18n="studio.pressureSize">الضغط ← الحجم</span><input id="sld-psize" type="range" min="0" max="100" value="80"><output id="out-psize">80</output></label>
+        <label class="slider-row"><span data-i18n="studio.pressureFlow">الضغط ← التدفق</span><input id="sld-pflow" type="range" min="0" max="100" value="40"><output id="out-pflow">40</output></label>
+        <label class="slider-row"><span data-i18n="studio.smoothing">تنعيم الخط</span><input id="sld-smooth" type="range" min="0" max="100" value="45"><output id="out-smooth">45</output></label>
+        <div class="row-2">
+          <button class="btn ghost sm" id="btn-save-brush" data-i18n="studio.saveBrush">حفظ كفرشاة خاصة</button>
+          <button class="btn ghost sm" id="btn-reset-brush" data-i18n="studio.resetBrush">استعادة الأصل</button>
+        </div>
+        <p class="hint" data-i18n="studio.brushHint">اضغط على أي فرشاة لتجربتها، والضغط بالقلم يتحكم في سماكة الخط.</p>
+      </div>
+    </div>
+  </aside>
+
+  <aside id="sheet-layers" class="sheet" data-sheet="layers">
+    <div class="sheet-head"><h3 data-i18n="studio.layers">الطبقات</h3><button class="icon-btn close" data-close>✕</button></div>
+    <div class="layer-tools">
+      <button class="icon-btn" id="btn-add-layer" data-i18n-title="studio.addLayer">＋</button>
+      <button class="icon-btn" id="btn-dup-layer" data-i18n-title="studio.dupLayer">⧉</button>
+      <button class="icon-btn" id="btn-merge-layer" data-i18n-title="studio.mergeLayer">⤓</button>
+      <button class="icon-btn" id="btn-clear-layer" data-i18n-title="studio.clearLayer">⌫</button>
+      <button class="icon-btn danger" id="btn-del-layer" data-i18n-title="studio.delLayer">🗑</button>
+    </div>
+    <div class="layer-props">
+      <label class="slider-row"><span data-i18n="studio.opacity">الشفافية</span><input id="sld-layer-opacity" type="range" min="0" max="100" value="100"><output id="out-layer-opacity">100</output></label>
+      <label class="sel-row"><span data-i18n="studio.blend">الدمج</span>
+        <select id="sel-blend">
+          <option value="source-over" data-i18n="blend.normal">عادي</option>
+          <option value="multiply" data-i18n="blend.multiply">ضرب</option>
+          <option value="screen" data-i18n="blend.screen">شاشة</option>
+          <option value="overlay" data-i18n="blend.overlay">تراكب</option>
+          <option value="darken" data-i18n="blend.darken">تغميق</option>
+          <option value="lighten" data-i18n="blend.lighten">تفتيح</option>
+          <option value="color-dodge" data-i18n="blend.dodge">تفتيح لوني</option>
+          <option value="color-burn" data-i18n="blend.burn">حرق لوني</option>
+          <option value="hard-light" data-i18n="blend.hard">ضوء قوي</option>
+          <option value="soft-light" data-i18n="blend.soft">ضوء ناعم</option>
+          <option value="difference" data-i18n="blend.diff">فرق</option>
+          <option value="hue" data-i18n="blend.hue">تدرج</option>
+          <option value="saturation" data-i18n="blend.sat">تشبع</option>
+          <option value="color" data-i18n="blend.color">لون</option>
+          <option value="luminosity" data-i18n="blend.lum">إضاءة</option>
+        </select>
+      </label>
+      <div class="row-2">
+        <button class="btn ghost sm" id="btn-alpha-lock" data-i18n="studio.alphaLock">قفل الشفافية</button>
+      </div>
+    </div>
+    <div class="layer-list" id="layer-list"></div>
+    <p class="hint" data-i18n="studio.dragHint">اسحب الطبقة لتغيير ترتيبها.</p>
+  </aside>
+
+  <aside id="sheet-effects" class="sheet" data-sheet="effects">
+    <div class="sheet-head"><h3 data-i18n="studio.effects">تعديلات ومؤثرات</h3><button class="icon-btn close" data-close>✕</button></div>
+    <div class="sheet-body">
+      <p class="hint" data-i18n="studio.effectsHint">تُطبّق على الطبقة النشطة، ويمكن التراجع عنها في أي وقت.</p>
+      <div class="fx-grid" id="fx-grid"></div>
+      <div class="fx-sliders">
+        <label class="slider-row"><span data-i18n="fx.brightness">الإضاءة</span><input id="fx-brightness" type="range" min="-100" max="100" value="0"><output id="fx-brightness-o">0</output></label>
+        <label class="slider-row"><span data-i18n="fx.contrast">التباين</span><input id="fx-contrast" type="range" min="-100" max="100" value="0"><output id="fx-contrast-o">0</output></label>
+        <label class="slider-row"><span data-i18n="fx.saturation">التشبع</span><input id="fx-saturation" type="range" min="-100" max="100" value="0"><output id="fx-saturation-o">0</output></label>
+        <label class="slider-row"><span data-i18n="fx.blur">تنعيم</span><input id="fx-blur" type="range" min="0" max="40" value="0"><output id="fx-blur-o">0</output></label>
+        <div class="row-2">
+          <button class="btn primary sm" id="btn-fx-apply" data-i18n="studio.apply">تطبيق</button>
+          <button class="btn ghost sm" id="btn-fx-reset" data-i18n="studio.reset">إلغاء</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <aside id="sheet-export" class="sheet" data-sheet="export">
+    <div class="sheet-head"><h3 data-i18n="studio.exportTitle">تصدير العمل</h3><button class="icon-btn close" data-close>✕</button></div>
+    <div class="sheet-body">
+      <div class="seg" id="export-format">
+        <button class="seg-btn active" data-fmt="png">PNG</button>
+        <button class="seg-btn" data-fmt="jpeg">JPG</button>
+        <button class="seg-btn" data-fmt="webp">WEBP</button>
+      </div>
+      <label class="slider-row"><span data-i18n="studio.scale">الحجم</span><input id="exp-scale" type="range" min="25" max="200" step="25" value="100"><output id="exp-scale-o">100%</output></label>
+      <label class="slider-row" id="row-quality"><span data-i18n="studio.quality">الجودة</span><input id="exp-quality" type="range" min="50" max="100" value="92"><output id="exp-quality-o">92</output></label>
+      <label class="switch-row" id="row-transparent"><input id="exp-transparent" type="checkbox" checked><span data-i18n="studio.transparent">خلفية شفافة</span></label>
+      <div class="exp-actions">
+        <button class="btn primary" id="btn-do-export" data-i18n="studio.download">تنزيل</button>
+        <button class="btn ghost" id="btn-do-share" data-i18n="studio.share">مشاركة</button>
+      </div>
+      <p class="hint" id="exp-info"></p>
+    </div>
+  </aside>
+
+  <aside id="sheet-menu" class="sheet" data-sheet="menu">
+    <div class="sheet-head"><h3 data-i18n="studio.project">المشروع</h3><button class="icon-btn close" data-close>✕</button></div>
+    <div class="sheet-body menu-body">
+      <button class="menu-item" id="btn-menu-new" data-i18n="studio.newProject">مشروع جديد</button>
+      <button class="menu-item" id="btn-menu-saveas" data-i18n="studio.duplicate">نسخة من المشروع</button>
+      <button class="menu-item" id="btn-menu-backup" data-i18n="studio.backup">حفظ نسخة احتياطية (ملف)</button>
+      <button class="menu-item" id="btn-menu-import-backup" data-i18n="studio.restore">استعادة نسخة احتياطية</button>
+      <button class="menu-item" id="btn-menu-flip-h" data-i18n="studio.flipH">عكس أفقي</button>
+      <button class="menu-item" id="btn-menu-flip-v" data-i18n="studio.flipV">عكس رأسي</button>
+      <button class="menu-item" id="btn-menu-resize" data-i18n="studio.resize">تغيير مقاس اللوحة</button>
+      <button class="menu-item" id="btn-menu-info" data-i18n="studio.about">عن التطبيق</button>
+    </div>
+  </aside>
+
+  <div id="overlay-holder"></div>
+</section>
+
+<input type="file" id="file-image" accept="image/*" hidden>
+<input type="file" id="file-backup" accept="application/json,.json" hidden>
+
+<div id="toast" class="toast"></div>
+<div id="splash" class="splash"><div class="splash-mark">ART NOVA STUDIO</div><div class="splash-tag">Your Imagination. Your Art. Your World.</div></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/core.js"></script>
+<script src="js/brushes.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/paint-tools.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
