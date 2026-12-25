@@ -1,5 +1,5 @@
 /* ART NOVA STUDIO — offline service worker */
-const VERSION = "art-nova-v1.0.0";
+const VERSION = "art-nova-v1.1.0";
 const CORE = [
   "./",
   "./index.html",
@@ -39,27 +39,31 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  if (req.mode === "navigate") {
+  // App shell (html/js/css/manifest): network-first so a new build lands as soon as
+  // the phone is online, falling back to the cached copy when it is not.
+  const isShell = req.mode === "navigate" || /\.(js|css|webmanifest|html)$/.test(url.pathname) || url.pathname.endsWith("/");
+  if (isShell) {
     e.respondWith(
       fetch(req).then((res) => {
         const copy = res.clone();
         caches.open(VERSION).then((c) => c.put(req, copy)).catch(() => {});
         return res;
-      }).catch(() => caches.match("./index.html").then((r) => r || caches.match("./")))
+      }).catch(() => caches.match(req).then((r) => r || caches.match("./index.html") || caches.match("./")))
     );
     return;
   }
 
+  // Everything else (icons, images): cache-first, refreshed in the background.
   e.respondWith(
     caches.match(req).then((cached) => {
-      if (cached) return cached;
-      return fetch(req).then((res) => {
+      const network = fetch(req).then((res) => {
         if (res && res.status === 200) {
           const copy = res.clone();
           caches.open(VERSION).then((c) => c.put(req, copy)).catch(() => {});
         }
         return res;
       }).catch(() => cached);
+      return cached || network;
     })
   );
 });
