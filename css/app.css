@@ -262,6 +262,8 @@ html[data-theme="light"] .tool-hint{background:rgba(255,255,255,.85)}
 .dock-sliders input[type=range]::-webkit-slider-thumb{width:14px;height:14px;margin-top:-5px}
 .dock-actions{display:flex;flex-direction:column;gap:2px;flex:0 0 auto}
 .dock-actions .icon-btn{width:34px;height:30px}
+.dock-actions .icon-btn.has-opts{color:var(--purple-2);background:rgba(139,92,246,.16)}
+.dock-actions .icon-btn.has-opts::after{content:"";position:absolute;top:5px;inset-inline-end:5px;width:5px;height:5px;border-radius:50%;background:var(--purple-2)}
 
 /* sheets */
 #scrim{
@@ -430,6 +432,12 @@ html[data-theme="light"] .tool-hint{background:rgba(255,255,255,.85)}
   .card{padding:16px 13px}
   .card-t{font-size:13px}
   .card-s{font-size:11px}
+}
+@media (max-width:767px){
+  /* every tool visible without scrolling on phones */
+  #rail{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:6px 8px;overflow:visible}
+  .tool-btn{width:100%;height:42px;border-radius:11px}
+  .tool-btn svg{width:20px;height:20px}
 }
 @media (max-width:520px){
   #topbar .icon-btn{width:34px;height:38px}

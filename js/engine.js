@@ -42,8 +42,10 @@
     fit(doc, stageW, stageH) {
       this.scale = Math.min(stageW / doc.width, stageH / doc.height) * 0.9;
       this.x = 0; this.y = 0; this.rot = 0;
+      this.fitted = true;
     }
     zoomAt(screenPt, factor, doc, stageW, stageH) {
+      this.fitted = false;
       const before = this.toDoc(screenPt, doc, stageW, stageH);
       this.scale = U.clamp(this.scale * factor, 0.04, 24);
       const after = this.toDoc(screenPt, doc, stageW, stageH);

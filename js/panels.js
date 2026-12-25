@@ -13,6 +13,7 @@
     return el;
   }
   function open(name) {
+    if (name === "toolopts") ensureToolOpts();
     const el = sheetEl(name);
     if (!el) return;
     if (openName && openName !== name) close(openName, true);
@@ -95,12 +96,14 @@
     $("#studio").classList.remove("hidden");
     document.body.classList.add("in-studio");
     ANS.ui.openDoc(doc);
-    requestAnimationFrame(() => {
+    const fitNow = () => {
       ANS.ui.resizeView();
       const r = ANS.ui.stageRect();
       if (r.width > 10 && r.height > 10) doc.view.fit(doc, r.width, r.height);
       ANS.ui.requestRender();
-    });
+    };
+    requestAnimationFrame(fitNow);
+    setTimeout(fitNow, 260);
   }
   async function leaveStudio() {
     await saveNow();

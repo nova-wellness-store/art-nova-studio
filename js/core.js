@@ -104,6 +104,7 @@
     // minimal modal helper
     dialog(opts) {
       const holder = document.getElementById("overlay-holder");
+      const target = (holder && !holder.closest(".hidden")) ? holder : document.body;
       const wrap = U.el("div", "dialog-wrap");
       const d = U.el("div", "dialog");
       d.innerHTML = `<h3></h3>${opts.sub ? '<p class="dsub"></p>' : ""}<div class="dbody"></div>`;
@@ -121,7 +122,7 @@
       });
       d.appendChild(actions);
       wrap.appendChild(d);
-      holder.appendChild(wrap);
+      target.appendChild(wrap);
       if (opts.onMount) opts.onMount(d, close);
       return { root: d, close };
     },

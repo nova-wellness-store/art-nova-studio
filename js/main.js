@@ -87,6 +87,56 @@
     return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
+  /* ---------------- install ---------------- */
+  let deferredPrompt = null;
+  function isStandalone() {
+    return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  }
+  function refreshInstallCard() {
+    const card = $("#btn-install");
+    if (!card) return;
+    card.style.display = isStandalone() ? "none" : "";
+  }
+  function installDialog() {
+    const ua = navigator.userAgent || "";
+    const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const steps = isIOS ? I18N.t("install.ios") : I18N.t("install.android");
+    const actions = [];
+    if (deferredPrompt) {
+      actions.push({
+        label: I18N.t("install.now"), primary: true, value: true,
+        onClick: () => {
+          const dp = deferredPrompt;
+          deferredPrompt = null;
+          try {
+            dp.prompt();
+            if (dp.userChoice) dp.userChoice.then(() => refreshInstallCard()).catch(() => {});
+          } catch (e) { /* fall through to the written steps */ }
+          setTimeout(refreshInstallCard, 600);
+        }
+      });
+      actions.push({ label: I18N.t("dlg.cancel"), value: false });
+    } else {
+      actions.push({ label: I18N.t("dlg.ok"), primary: true, value: true });
+    }
+    U.dialog({
+      title: I18N.t("install.title"),
+      sub: I18N.t("install.hint"),
+      body: `<div class="stage-list">
+        <div class="stage-item">${steps}</div>
+        <div class="stage-item">${I18N.t("install.done")}</div>
+      </div>`,
+      actions
+    });
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    refreshInstallCard();
+  });
+  window.addEventListener("appinstalled", () => { deferredPrompt = null; refreshInstallCard(); });
+
   /* ---------------- settings ---------------- */
   async function settingsDialog() {
     let used = "—";
@@ -235,6 +285,9 @@
     $("#btn-brushes-lib").onclick = brushLibraryDialog;
     $("#btn-settings").onclick = settingsDialog;
     $("#btn-later").onclick = laterDialog;
+    const instBtn = $("#btn-install");
+    if (instBtn) instBtn.onclick = installDialog;
+    refreshInstallCard();
     $("#btn-lang").onclick = () => {
       ANS.settings.set("lang", I18N.lang === "ar" ? "en" : "ar");
       applyLang();

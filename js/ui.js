@@ -322,6 +322,15 @@
     const base = ANS.brushes.get(S.brushId);
     return Object.assign({}, base, { hardness: base.mask === "soft" || base.mask === "glow" ? U.clamp(S.hardness / 100, 0, 1) : base.hardness });
   }
+  function applyBrushDefaults(b) {
+    if (!b) return;
+    S.spacing = Math.round(U.clamp(b.spacing || .1, .01, .6) * 100);
+    S.scatter = Math.round(U.clamp(b.scatter || 0, 0, 1) * 100);
+    S.psize = Math.round(U.clamp(b.pressureSize == null ? .8 : b.pressureSize, 0, 1) * 100);
+    S.pflow = Math.round(U.clamp(b.pressureFlow == null ? .3 : b.pressureFlow, 0, 1) * 100);
+    if (b.mask === "soft" || b.mask === "glow") S.hardness = Math.round(U.clamp(b.hardness, 0, 1) * 100);
+    syncSliders();
+  }
   function strokeOptions() {
     return {
       opacity: S.opacity / 100,
@@ -376,7 +385,10 @@
       $("#out-size").textContent = Math.round(S.size);
       setRangeFill($("#sld-size"));
     }
-    if (id === "select" || id === "shape" || id === "fill" || id === "gradient") ANS.panels.open("toolopts");
+    // tool options live behind the dock options button, so the canvas is never covered by surprise
+    const hasOpts = id === "select" || id === "shape" || id === "line" || id === "fill" || id === "gradient" || id === "transform";
+    const optsBtn = $("#btn-open-opts");
+    if (optsBtn) optsBtn.classList.toggle("has-opts", hasOpts);
     requestRender();
   }
 
@@ -835,6 +847,7 @@
       card.onclick = () => {
         S.brushId = b.id;
         S.tool = "brush";
+        applyBrushDefaults(b);
         U.$$("#brush-grid .brush-card").forEach((x) => x.classList.toggle("active", x.dataset.id === b.id));
         U.$$("#rail .tool-btn").forEach((x) => x.classList.toggle("active", x.dataset.tool === "brush"));
         ANS.panels.close("brush");
@@ -850,6 +863,7 @@
     buildBrushGrid();
     syncSliders();
     setColour(S.color, false);
+    applyBrushDefaults(ANS.brushes.get(S.brushId));
     renderPalette();
     renderRecent();
 
@@ -971,7 +985,13 @@
       refreshLayers();
     };
 
-    window.addEventListener("resize", resizeView);
+    window.addEventListener("resize", () => {
+      resizeView();
+      if (S.doc && S.doc.view.fitted) {
+        const r = stageRect();
+        if (r.width > 10) { S.doc.view.fit(S.doc, r.width, r.height); requestRender(); }
+      }
+    });
     window.addEventListener("orientationchange", () => setTimeout(resizeView, 250));
     resizeView();
   }
@@ -979,7 +999,7 @@
   ANS.ui = {
     S, initStudio, render, requestRender, resizeView, refreshLayers, syncLayerProps,
     setColour, setTool, buildBrushGrid, renderPalette, renderRecent, doUndo, doRedo,
-    syncSliders, stageRect, currentBrush, strokeOptions, setRangeFill, wheelState, drawWheel,
+    syncSliders, stageRect, currentBrush, strokeOptions, applyBrushDefaults, setRangeFill, wheelState, drawWheel,
     openDoc(doc) {
       S.doc = doc;
       doc.onChange = () => {
