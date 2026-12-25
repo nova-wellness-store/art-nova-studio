@@ -371,12 +371,13 @@ html[data-theme="light"] .tool-hint{background:rgba(255,255,255,.85)}
 
 /* toast + dialogs */
 .toast{
-  position:fixed;z-index:200;left:50%;bottom:calc(120px + var(--sa-b));transform:translate(-50%,20px);
+  position:fixed;z-index:200;left:50%;top:calc(var(--topbar-h) + 10px + var(--sa-t));transform:translate(-50%,-16px);
   background:rgba(24,24,32,.96);color:#fff;border:1px solid var(--line-2);border-radius:14px;
   padding:11px 16px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
   max-width:86vw;text-align:center;box-shadow:var(--shadow);
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
+@media (min-width:768px){ .toast{top:calc(var(--topbar-h) + 16px)} }
 .dialog-wrap{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
 .dialog{
   width:100%;max-width:420px;max-height:84vh;overflow-y:auto;background:var(--bg-2);border:1px solid var(--line);
